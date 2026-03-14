@@ -1,0 +1,66 @@
+<!-- Store document ID for JS -->
+<div id="docData" data-id="<%= document._id %>" style="display:none"></div>
+
+<!-- Header -->
+<div class="chat-header">
+  <a href="/" class="back-link">← Back to Documents</a>
+  <div class="doc-badge">
+    <span><%= document.fileType === 'pdf' ? '📕' : '📄' %></span>
+    <span class="doc-badge-name"><%= document.originalName %></span>
+  </div>
+</div>
+
+<!-- ── Chat Layout ── -->
+<div class="chat-layout">
+
+  <!-- ── Chat Window ── -->
+  <div class="chat-main">
+    <div class="chat-messages" id="chatMessages">
+
+      <!-- Welcome message -->
+      <div class="message message--ai">
+        <div class="message-avatar">✏️</div>
+        <div class="message-body">
+          <div class="message-text">
+            Hello! I've read <strong><%= document.originalName %></strong>.
+            Ask me anything about its content!
+          </div>
+          <div class="example-questions">
+            <p>Try asking:</p>
+            <button class="example-btn" onclick="setQuestion(this)">What is this document about?</button>
+            <button class="example-btn" onclick="setQuestion(this)">Summarize the key points</button>
+            <button class="example-btn" onclick="setQuestion(this)">What are the main topics?</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Input Area ── -->
+    <div class="chat-input-area">
+      <div class="chat-input-row">
+        <textarea
+          id="questionInput"
+          class="chat-input"
+          placeholder="Ask a question about this document..."
+          rows="2"
+          onkeydown="handleKeyDown(event)"
+        ></textarea>
+        <button class="btn btn--primary send-btn" id="sendBtn" onclick="sendQuestion()">
+          Send ➤
+        </button>
+      </div>
+      <p class="input-hint">Press Enter to send </p>
+    </div>
+  </div>
+
+  
+  <div class="context-panel">
+    <h3 class="context-title">Context Used</h3>
+    <p class="context-subtitle">Relevant document sections used to answer your last question</p>
+    <div id="contextContent">
+      <p class="context-empty">Ask a question to see which parts of the document were used.</p>
+    </div>
+  </div>
+
+</div>
